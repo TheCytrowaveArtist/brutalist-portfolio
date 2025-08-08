@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0b0f1a;
+  --fg: #e0e6ff;
+  --accent: #FF71CE;
+}
+
+html, body, #__next {
+  height: 100%;
+}
+
+body {
+  color: var(--fg);
+  background: radial-gradient(1200px 800px at 10% 10%, rgba(255, 113, 206, 0.08), transparent 60%),
+              radial-gradient(1000px 900px at 90% 20%, rgba(1, 255, 179, 0.06), transparent 60%),
+              radial-gradient(900px 1000px at 50% 100%, rgba(185, 103, 255, 0.06), transparent 60%),
+              #0b0f1a;
+  background-attachment: fixed;
+  text-rendering: optimizeLegibility;
+}
+
+/* CRT scanline overlay helper */
+.crt::after {
+  content: "";
+  position: fixed;
+  pointer-events: none;
+  inset: 0;
+  background: repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.03),
+      rgba(255, 255, 255, 0.03) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+  mix-blend-mode: overlay;
+  animation: scan 12s linear infinite;
+}
+
+@keyframes scan {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+.window-gradient {
+  background: linear-gradient(180deg, #4c8bf5 0%, #245edc 100%);
+}
+
+.xp-border {
+  box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #808080, 0 2px 0 rgba(0,0,0,0.3);
+}
